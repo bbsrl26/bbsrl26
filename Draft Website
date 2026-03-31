@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sayari Global Group</title>
+<meta name="description" content="Sayari Global Group – Global fintech, tokenization, and infrastructure across Delaware, Switzerland, Kenya, Dubai and a DAO governance layer." />
+
+<style>
+    :root {
+        --bg-main: #0b0e11;
+        --bg-secondary: #12161c;
+        --bg-elevated: #181a20;
+        --accent-gold: #f0b90b;
+        --accent-emerald: #00a676;
+        --text-main: #eaecef;
+        --text-muted: #8f9bb3;
+        --border-soft: #2b3139;
+        --danger: #ff4d4f;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #202630 0, #0b0e11 45%, #050608 100%);
+        color: var(--text-main);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* NAVBAR */
+
+    .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: linear-gradient(to bottom, rgba(11,14,17,0.95), rgba(11,14,17,0.85), transparent);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(240,185,11,0.08);
+        z-index: 1000;
+    }
+
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: radial-gradient(circle at 20% 0, #f0b90b 0, #f0b90b 30%, #8b5b00 70%, #0b0e11 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 18px rgba(240,185,11,0.6);
+    }
+
+    .logo-mark span {
+        font-size: 16px;
+        font-weight: 900;
+        color: #0b0e11;
+    }
+
+    .logo-text {
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        font-size: 14px;
+        text-transform: uppercase;
+        color: var(--text-main);
+    }
+
+    .logo-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 18px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+    }
+
+    .nav-links a {
+        position: relative;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent-gold), var(--accent-emerald));
+        transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover {
+        color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    .nav-cta {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .btn {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        border: 1px solid rgba(240,185,11,0.4);
+        background: radial-gradient(circle at top left, rgba(240,185,11,0.18), rgba(11,14,17,0.9));
+        color: var(--text-main);
+        cursor: pointer;
+        transition: all 0.18s ease-out;
+    }
+
+    .btn:hover {
+        border-color: rgba(240,185,11,0.9);
+        box-shadow: 0 0 18px rgba(240,185,11,0.5);
+        transform: translateY(-1px);
+    }
+
+    .btn-outline {
+        border-color: rgba(139, 155, 179, 0.6);
+        background: transparent;
+    }
+
+    .btn-outline:hover {
+        border-color: rgba(240,185,11,0.7);
+        background: rgba(24,26,32,0.9);
+    }
+
+    /* LAYOUT */
+
+    .page {
+        padding-top: 80px;
+        padding-bottom: 60px;
+    }
+
+    .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    section {
+        padding: 60px 0;
+        scroll-margin-top: 80px;
+    }
+
+    .section-header {
+        margin-bottom: 30px;
+    }
+
+    .section-kicker {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--accent-gold);
+        margin-bottom: 8px;
+    }
+
+    .section-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+        font-size: 14px;
+        color: var(--text-muted);
+        max-width: 520px;
+    }
+
+    /* HERO */
+
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: center;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .hero-kicker {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--accent-gold);
+        margin-bottom: 10px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+        line-height: 1.2;
+        font-weight: 750;
+        margin-bottom: 14px;
+    }
+
+    .hero-highlight {
+        background: linear-gradient(90deg, var(--accent-gold), var(--accent-emerald));
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+        color: var(--text-muted);
+        max-width: 520px;
+        margin-bottom: 20px;
+    }
+
+    .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .tag {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(139,155,179,0.5);
+        color: var(--text-muted);
+        background: rgba(18,22,28,0.9);
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .hero-note {
+        font-size: 11px;
+        color: var(--text-muted);
+    }
+
+    .hero-right {
+        position: relative;
+    }
+
+    .hero-card {
+        background: radial-gradient(circle at top, rgba(240,185,11,0.18), rgba(18,22,28,0.98));
+        border-radius: 18px;
+        padding: 18px 18px 16px;
+        border: 1px solid rgba(240,185,11,0.35);
+        box-shadow:
+            0 0 24px rgba(240,185,11,0.35),
+            0 18px 40px rgba(0,0,0,0.8);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--text-main);
+    }
+
+    .hero-pill {
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(11,14,17,0.8);
+        border: 1px solid rgba(240,185,11,0.5);
+        color: var(--accent-gold);
+    }
+
+    .hero-matrix {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .hero-matrix-item {
+        background: rgba(11,14,17,0.9);
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid rgba(43,49,57,0.9);
+    }
+
+    .hero-matrix-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+    }
+
+    .hero-matrix-value {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .hero-matrix-tagline {
+        font-size: 11px;
+        color: var(--accent-emerald);
+    }
+
+    .hero-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--text-muted);
+    }
+
+    .hero-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent-emerald);
+        box-shadow: 0 0 10px rgba(0,166,118,0.8);
+        margin-right: 6px;
+    }
+
+    .hero-status {
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-orbit {
+        position: absolute;
+        inset: -40px;
+        border-radius: 24px;
+        border: 1px dashed rgba(240,185,11,0.25);
+        opacity: 0.4;
+        pointer-events: none;
+    }
+
+    /* GRID / CARDS */
+
+    .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .card {
+        background: radial-gradient(circle at top left, rgba(240,185,11,0.08), rgba(18,22,28,0.98));
+        border-radius: 14px;
+        padding: 16px 16px 14px;
+        border: 1px solid rgba(43,49,57,0.9);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(circle at top, rgba(240,185,11,0.12), transparent 60%);
+        opacity: 0;
+        transition: opacity 0.18s ease-out;
+        pointer-events: none;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(240,185,11,0.6);
+        box-shadow: 0 0 22px rgba(240,185,11,0.35);
+    }
+
+    .card:hover::before {
+        opacity: 1;
+    }
+
+    .card-kicker {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--accent-gold);
+        margin-bottom: 6px;
+    }
+
+    .card-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .card-body {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+    }
+
+    .card-meta {
+        font-size: 11px;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .pill {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(139,155,179,0.6);
+        color: var(--text-muted);
+    }
+
+    .pill-gold {
+        border-color: rgba(240,185,11,0.7);
+        color: var(--accent-gold);
+    }
+
+    .pill-emerald {
+        border-color: rgba(0,166,118,0.7);
+        color: var(--accent-emerald);
+    }
+
+    /* TIMELINE */
+
+    .timeline {
+        border-left: 1px solid rgba(43,49,57,0.9);
+        padding-left: 16px;
+        margin-top: 10px;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 12px;
+    }
+
+    .timeline-dot {
+        position: absolute;
+        left: -9px;
+        top: 4px;
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--accent-gold);
+        box-shadow: 0 0 10px rgba(240,185,11,0.8);
+    }
+
+    .timeline-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+    }
+
+    .timeline-text {
+        font-size: 13px;
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .contact-form {
+        background: rgba(18,22,28,0.98);
+        border-radius: 14px;
+        padding: 16px;
+        border: 1px solid rgba(43,49,57,0.9);
+    }
+
+    .form-row {
+        margin-bottom: 10px;
+    }
+
+    .form-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .form-input,
+    .form-textarea {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid rgba(43,49,57,0.9);
+        background: #050608;
+        color: var(--text-main);
+        padding: 8px 10px;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.16s ease-out, box-shadow 0.16s ease-out;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+        border-color: rgba(240,185,11,0.8);
+        box-shadow: 0 0 12px rgba(240,185,11,0.4);
+    }
+
+    .form-textarea {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    .contact-side {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .contact-highlight {
+        font-size: 13px;
+        color: var(--accent-gold);
+    }
+
+    /* FOOTER */
+
+    footer {
+        border-top: 1px solid rgba(43,49,57,0.9);
+        padding: 18px 20px 26px;
+        font-size: 11px;
+        color: var(--text-muted);
+        background: #050608;
+    }
+
+    .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 14px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .hero {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-right {
+            order: -1;
+        }
+        .grid-3 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .grid-2 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .contact-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 720px) {
+        .nav-links {
+            display: none;
+        }
+        .nav {
+            justify-content: space-between;
+        }
+    }
+</style>
+
+<script>
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+</script>
+</head>
+<body>
+<div class="page">
+
+    <!-- NAVBAR -->
+    <header class="nav">
+        <div class="nav-left">
+            <div class="logo-mark">
+                <span>SG</span>
+            </div>
+            <div>
+                <div class="logo-text">Sayari Global Group</div>
+                <div class="logo-sub">Fintech • Tokenization • Infrastructure</div>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a onclick="scrollToSection('home')">Home</a>
+            <a onclick="scrollToSection('group')">Group</a>
+            <a onclick="scrollToSection('solutions')">Solutions</a>
+            <a onclick="scrollToSection('compliance')">Compliance</a>
+            <a onclick="scrollToSection('dao')">DAO</a>
+            <a onclick="scrollToSection('contact')">Contact</a>
+        </nav>
+
+        <div class="nav-cta">
+            <button class="btn-outline btn" onclick="scrollToSection('about')">About</button>
+            <button class="btn" onclick="scrollToSection('contact')">Work with us</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section id="home">
+            <div class="hero">
+                <div class="hero-left">
+                    <div class="hero-kicker">Global fintech & tokenization infrastructure</div>
+                    <h1 class="hero-title">
+                        Institutional‑grade rails for
+                        <span class="hero-highlight">real‑world assets</span>
+                        and digital finance.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Sayari Global Group connects regulated entities in Delaware, Switzerland, Kenya and Dubai with a DAO‑driven governance layer, enabling compliant tokenization, secure wallet verification and scalable fintech infrastructure.
+                    </p>
+
+                    <div class="hero-tags">
+                        <span class="tag">Asset Tokenization</span>
+                        <span class="tag">Fintech Infrastructure</span>
+                        <span class="tag">Compliance‑first</span>
+                        <span class="tag">DAO Governance</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <button class="btn" onclick="scrollToSection('solutions')">Explore solutions</button>
+                        <button class="btn-outline btn" onclick="scrollToSection('group')">View group structure</button>
+                    </div>
+                    <div class="hero-note">
+                        Designed for institutional partners, sovereign projects and high‑integrity Web3 ecosystems.
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="hero-card">
+                        <div class="hero-card-header">
+                            <div class="hero-card-title">Global Entity Matrix</div>
+                            <div class="hero-pill">Live • Multi‑jurisdiction</div>
+                        </div>
+
+                        <div class="hero-matrix">
+                            <div class="hero-matrix-item">
+                                <div class="hero-matrix-label">Delaware</div>
+                                <div class="hero-matrix-value">Holding & IP</div>
+                                <div class="hero-matrix-tagline">Equity • Licensing • Governance</div>
+                            </div>
+                            <div class="hero-matrix-item">
+                                <div class="hero-matrix-label">Switzerland</div>
+                                <div class="hero-matrix-value">Fintech HQ</div>
+                                <div class="hero-matrix-tagline">Compliance • Tokenization • Treasury</div>
+                            </div>
+                            <div class="hero-matrix-item">
+                                <div class="hero-matrix-label">Kenya</div>
+                                <div class="hero-matrix-value">Operational Hub</div>
+                                <div class="hero-matrix-tagline">Africa distribution • Partnerships</div>
+                            </div>
+                            <div class="hero-matrix-item">
+                                <div class="hero-matrix-label">Dubai</div>
+                                <div class="hero-matrix-value">Commercial Gateway</div>
+                                <div class="hero-matrix-tagline">GCC investors • Expansion</div>
+                            </div>
+                        </div>
+
+                        <div class="hero-footer">
+                            <div class="hero-status">
+                                <span class="hero-dot"></span>
+                                <span>DAO governance layer connected</span>
+                            </div>
+                            <div>Compliance‑first architecture • Zero retail speculation</div>
+                        </div>
+
+                        <div class="hero-orbit"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GROUP STRUCTURE -->
+        <section id="group">
+            <div class="section-header">
+                <div class="section-kicker">Group structure</div>
+                <h2 class="section-title">A multi‑jurisdictional group built for credibility and execution.</h2>
+                <p class="section-subtitle">
+                    Sayari Global Group is structured to separate governance, regulated activity, operations and commercial expansion, while keeping a unified strategic direction and a transparent narrative for partners and regulators.
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <div class="card-kicker">Umbrella</div>
+                    <h3 class="card-title">Sayari Global Group</h3>
+                    <p class="card-body">
+                        The strategic umbrella that aligns all entities, defines the long‑term vision and maintains a coherent framework for tokenization, fintech infrastructure and DAO‑enabled governance.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-gold">Strategy & narrative</span>
+                        <span>Global footprint • Single story</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Delaware</div>
+                    <h3 class="card-title">Holding & IP Vehicle</h3>
+                    <p class="card-body">
+                        Holds intellectual property, equity and licensing rights, providing a clear legal anchor for partners, investors and technology agreements across jurisdictions.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill">IP • Equity • Licensing</span>
+                        <span>US legal anchor</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Switzerland</div>
+                    <h3 class="card-title">Fintech & Compliance HQ</h3>
+                    <p class="card-body">
+                        Swiss‑based entity focused on regulated fintech services, tokenization frameworks, treasury operations and institutional‑grade risk management.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-gold">Compliance‑first</span>
+                        <span>Regulated services</span>
+                    </div>
+                </article>
+            </div>
+
+            <div style="height:16px;"></div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <div class="card-kicker">Kenya</div>
+                    <h3 class="card-title">Operational & Distribution Hub</h3>
+                    <p class="card-body">
+                        Regional hub for Africa, focused on fintech distribution, local partnerships, implementation of tokenization projects and on‑the‑ground execution.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-emerald">Africa operations</span>
+                        <span>Real‑world deployment</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Dubai</div>
+                    <h3 class="card-title">Commercial & Investor Gateway</h3>
+                    <p class="card-body">
+                        Gateway to GCC markets, institutional investors and strategic partners, aligning commercial expansion with the group’s compliance and governance standards.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill">GCC & investors</span>
+                        <span>Expansion node</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">DAO Layer</div>
+                    <h3 class="card-title">Governance & Transparency</h3>
+                    <p class="card-body">
+                        A DAO‑inspired governance layer that introduces transparency, structured participation and auditable decision‑making, without replacing regulatory obligations.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-emerald">On‑chain governance</span>
+                        <span>Community & oversight</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+<!-- INVESTORS & PARTNERS -->
+<section id="investors">
+    <div class="section-header">
+        <div class="section-kicker">Investors & Partners</div>
+        <h2 class="section-title">Aligned with institutions that build, not speculate.</h2>
+        <p class="section-subtitle">
+            Sayari Global Group collaborates with institutional partners, sovereign‑level initiatives, 
+            infrastructure providers and high‑integrity builders who share a long‑term vision for 
+            compliant tokenization and real‑world financial innovation.
+        </p>
+    </div>
+
+    <div class="grid-3">
+        <article class="card">
+            <div class="card-kicker">Institutional</div>
+            <h3 class="card-title">Strategic Investors</h3>
+            <p class="card-body">
+                Long‑term aligned capital from institutions and funds that prioritize governance, 
+                compliance and real‑world deployment over short‑term market cycles.
+            </p>
+            <div class="card-meta">
+                <span class="pill pill-gold">Long‑term capital</span>
+                <span>Governance‑aligned</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-kicker">Partnerships</div>
+            <h3 class="card-title">Operational & Technical Partners</h3>
+            <p class="card-body">
+                Banks, fintech providers, infrastructure companies and technology partners that enable 
+                cross‑border payments, tokenization rails, verification systems and institutional‑grade 
+                integrations.
+            </p>
+            <div class="card-meta">
+                <span class="pill pill-emerald">Infrastructure</span>
+                <span>Execution‑focused</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-kicker">Sovereign</div>
+            <h3 class="card-title">Government & Public Sector</h3>
+            <p class="card-body">
+                Engagement with sovereign entities and public‑sector programs exploring tokenization of 
+                carbon markets, government‑linked instruments and national‑scale fintech infrastructure.
+            </p>
+            <div class="card-meta">
+                <span class="pill">Sovereign‑level</span>
+                <span>High‑integrity RWA</span>
+            </div>
+        </article>
+    </div>
+
+    <div style="height:16px;"></div>
+
+    <div class="grid-2">
+        <article class="card">
+            <div class="card-kicker">Ecosystem</div>
+            <h3 class="card-title">DAO & Community Partners</h3>
+            <p class="card-body">
+                Builders, researchers and governance contributors who participate in structured, 
+                transparent decision‑making and help maintain accountability across the ecosystem.
+            </p>
+            <div class="card-meta">
+                <span class="pill">On‑chain governance</span>
+                <span>Transparency‑driven</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-kicker">Compliance</div>
+            <h3 class="card-title">Legal & Regulatory Partners</h3>
+            <p class="card-body">
+                Legal firms, compliance specialists and regulatory advisors ensuring that every 
+                tokenization framework, fintech flow and governance model aligns with jurisdictional 
+                requirements and institutional expectations.
+            </p>
+            <div class="card-meta">
+                <span class="pill pill-gold">Regulatory alignment</span>
+                <span>Audit‑ready</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+        <!-- SOLUTIONS -->
+        <section id="solutions">
+            <div class="section-header">
+                <div class="section-kicker">Solutions</div>
+                <h2 class="section-title">From tokenization to infrastructure, built for real‑world use cases.</h2>
+                <p class="section-subtitle">
+                    Sayari Global Group focuses on high‑integrity, compliance‑aligned solutions that bridge traditional finance, real‑world assets and Web3 infrastructure.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <article class="card">
+                    <div class="card-kicker">Tokenization</div>
+                    <h3 class="card-title">Asset Tokenization Frameworks</h3>
+                    <p class="card-body">
+                        Structured tokenization for carbon credits, government‑linked instruments, precious stones and other real‑world assets, with clear legal wrappers, risk disclosures and operational playbooks.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-gold">RWA • Carbon • Sovereign</span>
+                        <span>Institutional‑grade design</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Infrastructure</div>
+                    <h3 class="card-title">Fintech & Payment Rails</h3>
+                    <p class="card-body">
+                        Modular infrastructure for payments, on/off‑ramp flows, treasury management and cross‑border operations, designed to integrate with both traditional banking and Web3 ecosystems.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill">Treasury • On/Off‑ramp</span>
+                        <span>Bridging TradFi & Web3</span>
+                    </div>
+                </article>
+            </div>
+
+            <div style="height:16px;"></div>
+
+            <div class="grid-2">
+                <article class="card">
+                    <div class="card-kicker">Security</div>
+                    <h3 class="card-title">Wallet Verification & Zero‑Risk SOPs</h3>
+                    <p class="card-body">
+                        Cryptographic message signing, live verification options and clearly documented procedures that allow traders, investors and institutions to verify wallets without ever exposing custody or private keys.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-emerald">Zero‑risk verification</span>
+                        <span>Trader‑safe by design</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Governance</div>
+                    <h3 class="card-title">DAO‑Aligned Governance Models</h3>
+                    <p class="card-body">
+                        Governance structures that combine on‑chain signaling, transparent proposals and off‑chain legal accountability, aligning community participation with regulatory reality.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill">On‑chain + off‑chain</span>
+                        <span>Accountable innovation</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- COMPLIANCE -->
+        <section id="compliance">
+            <div class="section-header">
+                <div class="section-kicker">Compliance & security</div>
+                <h2 class="section-title">Compliance‑first, or it does not ship.</h2>
+                <p class="section-subtitle">
+                    Every product, flow and partnership is designed with regulatory expectations, risk management and long‑term credibility in mind.
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <div class="card-kicker">Regulatory</div>
+                    <h3 class="card-title">AML / KYC Alignment</h3>
+                    <p class="card-body">
+                        Clear onboarding flows, risk‑based KYC tiers and AML‑aligned procedures that can be mapped to institutional requirements and local regulations.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill">Policy‑driven</span>
+                        <span>Institution‑ready</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Tokenization</div>
+                    <h3 class="card-title">Legal & Operational Wrappers</h3>
+                    <p class="card-body">
+                        Tokenization is treated as a legal and operational process, not just a technical one: documentation, roles, responsibilities and risk allocation are defined upfront.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-gold">Frameworks, not hype</span>
+                        <span>Audit‑friendly</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Security</div>
+                    <h3 class="card-title">Wallet & Data Protection</h3>
+                    <p class="card-body">
+                        No private keys, no seed phrases, no custody exposure. Verification and interaction flows are designed to keep users and institutions in full control of their assets.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-emerald">Non‑custodial by default</span>
+                        <span>Security‑driven UX</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- DAO -->
+        <section id="dao">
+            <div class="section-header">
+                <div class="section-kicker">DAO layer</div>
+                <h2 class="section-title">A governance layer that adds transparency, not chaos.</h2>
+                <p class="section-subtitle">
+                    The DAO layer is designed to complement, not replace, legal entities and regulatory obligations. It introduces structured transparency and participation where it creates real value.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <article class="card">
+                    <div class="card-kicker">Governance</div>
+                    <h3 class="card-title">On‑chain Signaling & Proposals</h3>
+                    <p class="card-body">
+                        Token‑based or role‑based governance modules that allow stakeholders to signal preferences, review proposals and track decisions in a transparent, auditable way.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill">Transparent decision logs</span>
+                        <span>Aligned incentives</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-kicker">Integration</div>
+                    <h3 class="card-title">Bridging DAO & Legal Reality</h3>
+                    <p class="card-body">
+                        Governance outcomes are mapped to real‑world entities and contracts, ensuring that on‑chain processes are not symbolic, but actually connected to accountable execution.
+                    </p>
+                    <div class="card-meta">
+                        <span class="pill pill-emerald">No governance theater</span>
+                        <span>Real‑world impact</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="section-header">
+                <div class="section-kicker">About</div>
+                <h2 class="section-title">Built for long‑term credibility, not short‑term noise.</h2>
+                <p class="section-subtitle">
+                    Sayari Global Group is intentionally structured to survive hype cycles, regulatory shifts and market volatility, while staying focused on real‑world value creation.
+                </p>
+            </div>
+
+            <article class="card">
+                <div class="card-kicker">Narrative</div>
+                <h3 class="card-title">From fragmented experiments to a coherent global group.</h3>
+                <p class="card-body">
+                    The group’s journey started with multiple entities and experiments across continents. Instead of abandoning that history, Sayari Global Group consolidates it into a clear, disciplined structure that investors, partners and regulators can actually understand.
+                </p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-label">Phase I — Exploration</div>
+                        <div class="timeline-text">
+                            Early entities, pilots and partnerships across Africa, Europe and beyond, testing what works and what does not in real‑world fintech and tokenization.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-label">Phase II — Consolidation</div>
+                        <div class="timeline-text">
+                            Closing non‑strategic structures, aligning governance, and defining a single, coherent group narrative under Sayari Global Group.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-label">Phase III — Execution</div>
+                        <div class="timeline-text">
+                            Deploying tokenization frameworks, fintech infrastructure and DAO‑aligned governance with a focus on institutional‑grade projects and sovereign‑level initiatives.
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="section-header">
+                <div class="section-kicker">Contact</div>
+                <h2 class="section-title">Let’s structure something real.</h2>
+                <p class="section-subtitle">
+                    If you are exploring tokenization, fintech infrastructure or governance models that must stand up to institutional scrutiny, we should talk.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <div class="form-row">
+                        <label class="form-label">Name</label>
+                        <input class="form-input" type="text" placeholder="Your full name" />
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">Organization</label>
+                        <input class="form-input" type="text" placeholder="Institution, fund, project or DAO" />
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">Email</label>
+                        <input class="form-input" type="email" placeholder="you@organization.com" />
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">Topic</label>
+                        <input class="form-input" type="text" placeholder="Tokenization, infrastructure, governance..." />
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" placeholder="Share context, constraints and what you are trying to achieve."></textarea>
+                    </div>
+                    <button class="btn" style="width:100%; margin-top:4px;">Submit inquiry (static form)</button>
+                    <div style="margin-top:8px; font-size:11px; color:var(--text-muted);">
+                        This is a static form. For now, reach out directly via email while infrastructure is being finalized.
+                    </div>
+                </div>
+
+                <div class="contact-side">
+                    <p class="contact-highlight">
+                        Direct line for structured conversations:
+                    </p>
+                    <p style="margin-top:6px;">
+                        Email: <strong>info@sayariglobal.group</strong> (placeholder)<br />
+                        DAO governance portal: <strong>coming soon</strong><br />
+                    </p>
+                    <p style="margin-top:14px;">
+                        When you reach out, share:
+                    </p>
+                    <ul style="margin-top:6px; padding-left:18px;">
+                        <li>What you are trying to tokenize or build.</li>
+                        <li>Jurisdictions and regulatory constraints you care about.</li>
+                        <li>Timeline, stakeholders and non‑negotiable requirements.</li>
+                    </ul>
+                    <p style="margin-top:14px;">
+                        Sayari Global Group is not a retail exchange. It is a partner for institutions, sovereign‑level projects and serious builders who need structure, not noise.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>© <span id="year"></span> Sayari Global Group. All rights reserved.</div>
+            <div class="footer-links">
+                <span>Legal</span>
+                <span>Compliance</span>
+                <span>DAO Transparency</span>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
